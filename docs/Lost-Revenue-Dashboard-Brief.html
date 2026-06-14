@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lost Revenue Dashboard — Brief</title>
+<style>
+  @page { size: Letter; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a; font-size: 10.3px; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  h1 { font-size: 21px; margin: 0; letter-spacing: -0.3px; }
+  h2 { font-size: 12.5px; margin: 16px 0 6px; color: #047857; text-transform: uppercase; letter-spacing: 0.6px;
+       border-bottom: 2px solid #d1fae5; padding-bottom: 3px; }
+  h3 { font-size: 10.6px; margin: 0 0 2px; }
+  p { margin: 0 0 6px; }
+  .muted { color: #475569; }
+  .small { font-size: 9.2px; }
+  a { color: #047857; text-decoration: none; }
+
+  /* Header */
+  .head { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #10b981; padding-bottom: 12px; }
+  .logo { width: 40px; height: 40px; border-radius: 10px; background: #10b981; color: #04231a;
+          font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .head .sub { color: #475569; font-size: 10px; margin-top: 2px; }
+  .tag { margin-left: auto; text-align: right; font-size: 8.6px; color: #64748b; }
+
+  /* Layout */
+  .grid2 { display: flex; gap: 14px; }
+  .col { flex: 1; }
+  .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 11px; background: #f8fafc; }
+  .card + .card { margin-top: 7px; }
+
+  /* KPI strip */
+  .kpis { display: flex; gap: 8px; margin: 10px 0 2px; }
+  .kpi { flex: 1; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 9px; background: #fff; }
+  .kpi .v { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .kpi .l { font-size: 8.2px; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 1px; }
+  .kpi .v.green { color: #047857; }
+  .kpi .v.red { color: #e11d48; }
+
+  ul { margin: 4px 0 6px; padding-left: 16px; }
+  li { margin-bottom: 2.5px; }
+  .pill { display: inline-block; background: #d1fae5; color: #065f46; border-radius: 20px;
+          padding: 1px 8px; font-size: 8.4px; font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eef2f6; vertical-align: top; }
+  th { font-size: 8.4px; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; }
+  td { font-size: 9.4px; }
+  td.feat { font-weight: 700; width: 33%; }
+
+  .flow { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px;
+          font-family: "SF Mono", Consolas, monospace; font-size: 8.5px; line-height: 1.55; white-space: pre; overflow: hidden; }
+  .flow .g { color: #34d399; }
+  .flow .y { color: #fbbf24; }
+
+  .page-break { page-break-before: always; }
+  .foot { margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 7px; color: #64748b; font-size: 8.6px;
+          display: flex; justify-content: space-between; }
+  .two { columns: 2; column-gap: 16px; }
+  .note { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 8px 11px; }
+  .note h3 { color: #9a3412; }
+</style>
+</head>
+<body>
+
+  <!-- ============================ PAGE 1 ============================ -->
+  <div class="head">
+    <div class="logo">1N</div>
+    <div>
+      <h1>Lost Revenue Dashboard</h1>
+      <div class="sub">A revenue-recovery module for the 1Now.ai fleet operating system</div>
+    </div>
+    <div class="tag">
+      Project brief · v1.0<br/>Prepared 14 Jun 2026<br/>Status: built &amp; verified
+    </div>
+  </div>
+
+  <h2>What was built</h2>
+  <p>A complete, working <strong>Lost Revenue Dashboard</strong> for 1Now.ai — a self-contained application that
+  surfaces and helps recover the revenue rental operators normally never see: abandoned bookings, failed
+  (zero-availability) searches, and unmet fleet demand. It is a <strong>real application with a live backend</strong>,
+  not a static mock-up: a validated telemetry ingestion API feeds server-side calculation engines, which power a
+  seven-screen operator dashboard. Every figure is computed live and is fully reproducible from documented formulas.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v red">$264k</div><div class="l">Lost revenue surfaced*</div></div>
+    <div class="kpi"><div class="v green">14.5%</div><div class="l">Recovery rate (vs 8.5% ind.)</div></div>
+    <div class="kpi"><div class="v">63.4%</div><div class="l">Checkout abandonment</div></div>
+    <div class="kpi"><div class="v">7</div><div class="l">Dashboard screens</div></div>
+    <div class="kpi"><div class="v">11</div><div class="l">REST API endpoints</div></div>
+  </div>
+  <p class="small muted">*Figures from the bundled realistic demo dataset (1,400 sessions over 14 days). On a live
+  feed the same engines compute these on real traffic.</p>
+
+  <h2>Core capabilities</h2>
+  <table>
+    <tr><th>Feature</th><th>What it does</th></tr>
+    <tr><td class="feat">Executive overview</td><td>KPIs, leakage breakdown, lost-vs-recovered trend, top recoverable leads and the headline AI insight — the full picture in one screen.</td></tr>
+    <tr><td class="feat">Abandonment funnel</td><td>Stage-by-stage conversion and drop-off across the 9-step booking flow, with lost revenue attributed to each step.</td></tr>
+    <tr><td class="feat">Failed searches &amp; demand heatmap</td><td>Every zero-availability query, its latent value, and a day/hour demand heatmap drawn from real session timing.</td></tr>
+    <tr><td class="feat">Demand-gap analytics</td><td>Unmet demand by location × vehicle class with transparent fleet-sizing math ("add 4 SUVs at MIA → +$7,120/mo").</td></tr>
+    <tr><td class="feat">Recovery queue</td><td>A worklist of abandoned, recoverable leads with one-click outreach and recovery actions, plus campaign history.</td></tr>
+    <tr><td class="feat">AI action center</td><td>Prioritised recommendations, each with auditable ROI math the operator can verify before spending capital.</td></tr>
+    <tr><td class="feat">Live telemetry simulator</td><td>Fires real events into the ingestion API and shows the dashboard update — the demo-in-a-box for stakeholders.</td></tr>
+  </table>
+
+  <h2>Why it matters</h2>
+  <div class="grid2">
+    <div class="col">
+      <div class="card">
+        <h3>The problem</h3>
+        <p class="muted">Operators run on <em>completed</em> bookings. Everything that didn't complete — abandoned
+        checkouts, searches with no inventory, price and deposit drop-offs, failed payments — is invisible, yet it is
+        quantifiable lost revenue nobody can see, size, or act on.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>The value</h3>
+        <p class="muted">It converts raw activity into action: <strong>how much</strong> was lost, <strong>where</strong>,
+        <strong>why</strong>, <strong>who</strong> can be recovered, and <strong>what to do now</strong> — recovering
+        abandoned bookings and pointing fleet investment at proven, unmet demand.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>1Now.ai — Lost Revenue Dashboard</span>
+    <span>Page 1 of 2</span>
+  </div>
+
+  <!-- ============================ PAGE 2 ============================ -->
+  <div class="page-break"></div>
+
+  <h2>How it works</h2>
+  <p>The booking website posts a telemetry event at every checkout step. The dashboard never holds hard-coded data —
+  it reads everything through the API, so pointing the ingestion endpoint at real traffic "just works".</p>
+
+  <div class="flow"><span class="g">Booking site / Simulator</span>
+        │  POST /api/events  (validated, CORS)
+        ▼
+  <span class="y">API routes</span>  ──►  <span class="y">Repository</span> (seeded store → swap to PostgreSQL)
+        │
+        ├─ inference engine     · why a session was abandoned (+ confidence)
+        ├─ revenue engine       · lost-revenue formulas &amp; totals
+        ├─ funnel engine        · stage conversion / drop-off
+        ├─ demand engine        · unmet-demand sizing &amp; ROI
+        └─ recommendation engine· prioritised actions
+        │
+        ▼
+  <span class="y">REST API</span>  ──►  typed client  ──►  <span class="g">React dashboard (7 screens)</span></div>
+
+  <div class="grid2" style="margin-top:10px">
+    <div class="col">
+      <h3>Key design decisions</h3>
+      <ul class="muted">
+        <li><strong>Engines are pure functions</strong> of the data — testable, deterministic, and the numbers are auditable.</li>
+        <li><strong>One data-layer interface.</strong> Swapping the demo store for production PostgreSQL is a single-file change.</li>
+        <li><strong>Explainable AI.</strong> Recommendations are rule-grounded with visible math; the production design adds a Claude layer that ranks and explains but never invents numbers.</li>
+        <li><strong>Multi-tenant from day one.</strong> Every record is tenant-stamped; production enforces row-level security.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Built with</h3>
+      <p class="muted">Next.js 16 (App Router) · React 19 · TypeScript · TailwindCSS · Recharts · zod validation.</p>
+      <h3 style="margin-top:8px">Verified</h3>
+      <p class="muted">Clean production build · TypeScript passes · zero lint errors · all 11 pages return HTTP 200 · live ingestion tested end-to-end (event → inference → recovery queue).</p>
+    </div>
+  </div>
+
+  <h2>What's real now vs. the path to production</h2>
+  <div class="grid2">
+    <div class="col card">
+      <h3 style="color:#047857">Real &amp; working today</h3>
+      <ul class="muted small">
+        <li>Ingestion API, calculation engines, full REST surface</li>
+        <li>7-screen dashboard reading live from the API</li>
+        <li>Production PostgreSQL schema (Prisma + SQL DDL)</li>
+        <li>Realistic, internally-consistent demo dataset</li>
+      </ul>
+    </div>
+    <div class="col card">
+      <h3 style="color:#9a3412">Specified, to build next</h3>
+      <ul class="muted small">
+        <li>Swap demo store → PostgreSQL; deploy site tracker</li>
+        <li>Live SMS/email recovery sending &amp; attribution</li>
+        <li>Scale-out ingestion (Kafka) + analytics warehouse</li>
+        <li>Auth/SSO, RLS enforcement, SOC2 controls</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:10px">
+    <h3>One honest note</h3>
+    <p class="muted small" style="margin:0">The bundled data is realistic but <strong>simulated</strong> — live 1Now booking
+    events aren't included here. The engines, API contract, and database schema are production-grade; connecting real
+    traffic is documented step-by-step in the Integration Guide. A full 90-day MVP plan and rollout sequence ship with the project.</p>
+  </div>
+
+  <p class="small muted" style="margin-top:10px"><strong>Run it:</strong> <code>npm install &amp;&amp; npm run dev</code> → http://localhost:3000 &nbsp;·&nbsp;
+  <strong>Full docs:</strong> PRD, Technical Architecture, Database Design, API Spec, Event Schema, Analytics Framework, AI Engine, Integration Guide, Roadmap (in <code>/docs</code>).</p>
+
+  <div class="foot">
+    <span>1Now.ai — Lost Revenue Dashboard · prepared by Salman Ahmad</span>
+    <span>Page 2 of 2</span>
+  </div>
+
+</body>
+</html>
